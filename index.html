@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pricelist KCINKDecant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* Reset & Basic */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #333;
+      margin: 0;
+      padding: 30px 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 90%;
+      max-width: 800px;
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    table:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    th, td {
+      padding: 15px 20px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    th {
+      background-color: #5a3f8f;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f9f8ff;
+    }
+
+    tr:hover td {
+      background-color: #dcd6ff;
+      color: #3a2177;
+      font-weight: 700;
+      cursor: default;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Responsive */
+    @media (max-width: 650px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+      }
+      tr {
+        margin-bottom: 20px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      }
+      td {
+        border: none;
+        padding-left: 50%;
+        text-align: left;
+        position: relative;
+        font-size: 0.9rem;
+        color: #333;
+        font-weight: 600;
+      }
+      td:before {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: 700;
+        color: #5a3f8f;
+        content: attr(data-label);
+      }
+    }
+
+    /* Button */
+    #downloadBtn {
+      margin: 25px auto 0;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background-color: #5a3f8f;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(90,63,143,0.4);
+      transition: background-color 0.3s ease;
+    }
+    #downloadBtn:hover {
+      background-color: #764ba2;
+      box-shadow: 0 6px 20px rgba(118,75,162,0.6);
+    }
+
+    /* Loader */
+    #loader {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #667eea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spinner {
+      border: 6px solid #ddd;
+      border-top: 6px solid #5a3f8f;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% {transform: rotate(0deg);}
+      100% {transform: rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <h1>Pricelist "KCINKDecant"</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama Parfum</th>
+        <th>Harga 2ml (IDR)</th>
+        <th>Harga 5ml (IDR)</th>
+        <th>Harga 10ml (IDR)</th>
+        <th>Harga 30ml (IDR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="No">1</td>
+        <td data-label="Nama Parfum">Versace Eros Flame</td>
+        <td data-label="Harga 2ml (IDR)">55,000</td>
+        <td data-label="Harga 5ml (IDR)">85,000</td>
+        <td data-label="Harga 10ml (IDR)">135,000</td>
+        <td data-label="Harga 30ml (IDR)">385,000</td>
+      </tr>
+      <tr>
+        <td data-label="No">2</td>
+        <td data-label="Nama Parfum">Versace Eros EDT</td>
+        <td data-label="Harga 2ml (IDR)">50,000</td>
+        <td data-label="Harga 5ml (IDR)">85,000</td>
+        <td data-label="Harga 10ml (IDR)">135,000</td>
+        <td data-label="Harga 30ml (IDR)">370,000</td>
+      </tr>
+      <tr>
+        <td data-label="No">3</td>
+        <td data-label="Nama Parfum">Lattafa Kingdom</td>
+        <td data-label="Harga 2ml (IDR)">25,000</td>
+        <td data-label="Harga 5ml (IDR)">45,000</td>
+        <td data-label="Harga 10ml (IDR)">70,000</td>
+        <td data-label="Harga 30ml (IDR)">195,000</td>
+      </tr>
+      <tr>
+        <td data-label="No">4</td>
+        <td data-label="Nama Parfum">Lattafa Fakhar</td>
+        <td data-label="Harga 2ml (IDR)">25,000</td>
+        <td data-label="Harga 5ml (IDR)">40,000</td>
+        <td data-label="Harga 10ml (IDR)">60,000</td>
+        <td data-label="Harga 30ml (IDR)">160,000</td>
+      </tr>
+      <tr>
+        <td data-label="No">5</td>
+        <td data-label="Nama Parfum">FA Liquid Brun</td>
+        <td data-label="Harga 2ml (IDR)">30,000</td>
+        <td data-label="Harga 5ml (IDR)">45,000</td>
+        <td data-label="Harga 10ml (IDR)">70,000</td>
+        <td data-label="Harga 30ml (IDR)">190,000</td>
+      </tr>
+      <tr>
+        <td data-label="No">6</td>
+        <td data-label="Nama Parfum">Afnan 9PM</td>
+        <td data-label="Harga 2ml (IDR)">25,000</td>
+        <td data-label="Harga 5ml (IDR)">45,000</td>
+        <td data-label="Harga 10ml (IDR)">65,000</td>
+        <td data-label="Harga 30ml (IDR)">175,000</td>
+      </tr>
+      <tr>
+        <td data-label="No">7</td>
+        <td data-label="Nama Parfum">Sharaf Blend</td>
+        <td data-label="Harga 2ml (IDR)">20,000</td>
+        <td data-label="Harga 5ml (IDR)">40,000</td>
+        <td data-label="Harga 10ml (IDR)">65,000</td>
+        <td data-label="Harga 30ml (IDR)">175,000</td>
+      </tr>
+      <tr>
+        <td data-label="No">8</td>
+        <td data-label="Nama Parfum">Fragrance World Oneself</td>
+        <td data-label="Harga 2ml (IDR)">20,000</td>
+        <td data-label="Harga 5ml (IDR)">35,000</td>
+        <td data-label="Harga 10ml (IDR)">55,000</td>
+        <td data-label="Harga 30ml (IDR)">145,000</td>
+      </tr>
+     <tr>
+        <td data-label="No">9</td>
+        <td data-label="Nama Parfum">Ahmed Rose Noir</td>
+        <td data-label="Harga 2ml (IDR)">30,000</td>
+        <td data-label="Harga 5ml (IDR)">60,000</td>
+        <td data-label="Harga 10ml (IDR)">80,000</td>
+        <td data-label="Harga 30ml (IDR)">210,000</td>
+      </tr>
+<tr>
+        <td data-label="No">10</td>
+        <td data-label="Nama Parfum">Ahmed Musks & Roses</td>
+        <td data-label="Harga 2ml (IDR)">30,000</td>
+        <td data-label="Harga 5ml (IDR)">60,000</td>
+        <td data-label="Harga 10ml (IDR)">80,000</td>
+        <td data-label="Harga 30ml (IDR)">210,000</td>
+      </tr>
+<tr>
+        <td data-label="No">11</td>
+        <td data-label="Nama Parfum">Pendora Intense Wayfarer</td>
+        <td data-label="Harga 2ml (IDR)">15,000</td>
+        <td data-label="Harga 5ml (IDR)">30,000</td>
+        <td data-label="Harga 10ml (IDR)">50,000</td>
+        <td data-label="Harga 30ml (IDR)">130,000</td>
+      </tr>
+<tr>
+        <td data-label="No">12</td>
+        <td data-label="Nama Parfum">Tiramisu Coco</td>
+        <td data-label="Harga 2ml (IDR)">15,000</td>
+        <td data-label="Harga 5ml (IDR)">30,000</td>
+        <td data-label="Harga 10ml (IDR)">50,000</td>
+        <td data-label="Harga 30ml (IDR)">130,000</td>
+      </tr>
+<tr>
+        <td data-label="No">13</td>
+        <td data-label="Nama Parfum">Mykonos Sorrento</td>
+        <td data-label="Harga 2ml (IDR)">25,000</td>
+        <td data-label="Harga 5ml (IDR)">45,000</td>
+        <td data-label="Harga 10ml (IDR)">65,000</td>
+        <td data-label="Harga 30ml (IDR)">175,000</td>
+      </tr>
+<tr>
+        <td data-label="No">14</td>
+        <td data-label="Nama Parfum">Mykonos Monaco Royale</td>
+        <td data-label="Harga 2ml (IDR)">25,000</td>
+        <td data-label="Harga 5ml (IDR)">45,000</td>
+        <td data-label="Harga 10ml (IDR)">65,000</td>
+        <td data-label="Harga 30ml (IDR)">175,000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button id="downloadBtn">Download Pricelist PDF</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    // Hide loader after page loaded
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      loader.classList.add('hidden');
+    });
+
+    // PDF generation
+    const { jsPDF } = window.jspdf;
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const doc = new jsPDF();
+
+      doc.setFontSize(18);
+      doc.text('Pricelist "KCINKDecant"', 14, 20);
+
+      const headers = [['No', 'Nama Parfum', '2ml (IDR)', '5ml (IDR)', '10ml (IDR)', '30ml (IDR)']];
+      const data = [];
+
+      document.querySelectorAll('tbody tr').forEach(row => {
+        const rowData = [];
+        row.querySelectorAll('td').forEach(td => rowData.push(td.textContent.trim()));
+        data.push(rowData);
+      });
+
+      doc.autoTable({
+        startY: 30,
+        head: headers,
+        body: data,
+        styles: { fontSize: 12 },
+        headStyles: { fillColor: [90, 63, 143] },
+        margin: { left: 14, right: 14 }
+      });
+
+      doc.save('Pricelist_KCINKDecant.pdf');
+    });
+  </script>
+
+  <!-- jsPDF AutoTable plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>
